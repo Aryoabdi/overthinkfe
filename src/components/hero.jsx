@@ -22,11 +22,17 @@ export default function Hero() {
             Mulailah berbicara dan saling mendukung untuk hidup lebih seimbang.
           </p>
           <Link
-            to="/quiz"
+            to="/login"
             className="inline-block px-5 py-2 bg-[#5ba8a0] hover:bg-[#4a9990] text-white rounded-full font-semibold shadow-md transition-all"
           >
             Mulai Asesment Sekarang
           </Link>
+          {/* <Link
+            to="/quiz"
+            className="inline-block px-5 py-2 bg-[#5ba8a0] hover:bg-[#4a9990] text-white rounded-full font-semibold shadow-md transition-all"
+          >
+            Mulai Asesment Sekarang
+          </Link> */}
         </div>
       </div>
     </section>

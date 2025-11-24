@@ -1,38 +1,55 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import PublicLayout from "./layouts/public";
-import Login from "./pages/auth/login";
-import Register from "./pages/auth/register";
-import Home from "./pages/public";
-import Forums from "./pages/public/forums";
-import QuizPage from "./pages/public/QuizPage";
-import ResultPage from "./pages/public/ResultPage";
+  import { BrowserRouter, Route, Routes } from "react-router-dom";
+  import PublicLayout from "./layouts/public";
+  import Login from "./pages/auth/login";
+  import Register from "./pages/auth/register";
+  import Home from "./pages/public";
+  import Forums from "./pages/public/forums";
+  import QuizPage from "./pages/public/QuizPage";
+  import ResultPage from "./pages/public/ResultPage";
+  import ChatMain from "./pages/public/chat/ChatMain";
+  import PsychologistList from "./pages/psychologist/psychologistList";
+  import PaymentGateway from "./pages/public/wallet/PaymentGateway";
+  import Wallet from "./pages/public/wallet/wallet";
+  import GoogleAuthCallback from "./pages/auth/GoogleAuthCallback";
 
-function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
+  function App() {
+    return (
+      <BrowserRouter>
+        <Routes>
 
-        {/* =======================
-            Public Layout Routes
-        ======================== */}
-        <Route element={<PublicLayout />}>
-          <Route index element={<Home />} /> {/* path="/" */}
-          <Route path="forums" element={<Forums />} />
-          <Route path="/quiz" element={<QuizPage />} />
-          <Route path="/result" element={<ResultPage />} />
-        </Route>
+          {/* =======================
+              Public Layout Routes
+          ======================== */}
+          <Route element={<PublicLayout />}>
+            <Route index element={<Home />} /> {/* path="/" */}
+            <Route path="forums" element={<Forums />} />
+            <Route path="/quiz" element={<QuizPage />} />
+            <Route path="/result" element={<ResultPage />} />
+            
+            {/* =======================
+                Konsultasi Routes
+            ======================== */}
+            <Route path="konsultasi" element={<PsychologistList />} />
+            <Route path="wallet" element={<Wallet />} />
+          </Route>
 
-        {/* =======================
-            Auth Routes
-        ======================== */}
-        <Route path="login" element={<Login />} />
-        <Route path="register" element={<Register />} />
+          {/* =======================
+              Auth Routes
+          ======================== */}
+          <Route path="login" element={<Login />} />
+          <Route path="register" element={<Register />} />
+          <Route path="auth/callback" element={<GoogleAuthCallback />} />
 
-        
+          {/* =======================
+              Chat & Payment Routes
+          ======================== */}
+          <Route path="chat" element={<ChatMain />} />
+          <Route path="chat/:consultationId" element={<ChatMain />} />
+          <Route path="payment/:consultationId" element={<PaymentGateway />} />
 
-      </Routes>
-    </BrowserRouter>
-  );
-}
+        </Routes>
+      </BrowserRouter>
+    );
+  }
 
-export default App;
+  export default App;
