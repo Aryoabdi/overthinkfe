@@ -34,8 +34,8 @@ export default function Login() {
       
       if (response.user.role === "admin") {
         navigate("/admin");
-      } else if (response.user.role === "psikiater") {
-        navigate("/psikiater");
+      } else if (response.user.role === "psychologist") {
+        navigate("/psychologist");
       } else {
         navigate("/");
       }
@@ -61,8 +61,8 @@ export default function Login() {
 
       if (role === "admin") {
         navigate("/admin", { replace: true });
-      } else if (role === "psikiater") {
-        navigate("/psikiater", { replace: true });
+      } else if (role === "psychologist") {
+        navigate("/psychologist", { replace: true });
       } else {
         navigate("/", { replace: true });
       }
@@ -91,8 +91,8 @@ export default function Login() {
           
           if (userRole === "admin") {
             navigate("/admin", { replace: true });
-          } else if (userRole === "psikiater") {
-            navigate("/psikiater", { replace: true });
+          } else if (userRole === "psychologist") {
+            navigate("/psychologist", { replace: true });
           } else {
             navigate("/", { replace: true });
           }

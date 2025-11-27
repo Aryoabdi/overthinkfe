@@ -97,11 +97,9 @@ export const useDecodeToken = (token) => {
   }
 }
 
-// Function untuk handle Google OAuth callback - FIXED VERSION
+// Function untuk handle Google OAuth callback
 
 export const redirectToGoogleAuth = () => {
-  // 1️⃣ Ubah arah redirect ke Backend Laravel (Port 8000)
-  // Laravel (Socialite) yang akan menangani Client ID dan Redirect URI yang benar.
   const backendGoogleUrl = "http://127.0.0.1:8000/auth/google";
 
   console.log('➡️ Redirecting to Laravel Backend:', backendGoogleUrl);
@@ -109,8 +107,6 @@ export const redirectToGoogleAuth = () => {
   window.location.href = backendGoogleUrl;
 };
 
-// Function untuk handle Google OAuth callback
-// Fungsi ini dipanggil setelah Laravel melempar balik ke Frontend dengan membawa token
 export const handleGoogleCallback = () => {
   try {
     const urlParams = new URLSearchParams(window.location.search);
